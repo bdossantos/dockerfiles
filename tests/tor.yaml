@@ -26,7 +26,7 @@ commandTests:
     command: 'sha256sum'
     args: ['/usr/local/bin/tor']
     expectedOutput:
-      - '2fa1222d148b917e5c4b6896f0d88eb01d3eabc5836d4f6017304be3d79051a2'
+      - '84dfa4ac8be769c26739389f0777fcff1a2bae83dc011d62fdc42a1fa917ce71'
 
   - name: 'torrc.sample checksum'
     command: 'sha256sum'
