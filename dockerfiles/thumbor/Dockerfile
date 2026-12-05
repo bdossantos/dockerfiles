@@ -15,7 +15,7 @@ RUN set -x \
   build-essential=12.12 \
   ca-certificates=20250419+deb13u1 \
   cairosvg=2.7.1-2 \
-  ffmpeg=7:7.1.5-0+deb13u1 \
+  ffmpeg=7:7.1.6-0+deb13u1 \
   graphicsmagick=1.4+really1.3.45+hg17696-1 \
   libavif-dev=1.2.1-1.2 \
   libcairo2-dev=1.18.4-1+b1 \
@@ -24,7 +24,7 @@ RUN set -x \
   libjpeg-dev=1:2.1.5-4 \
   libopencv-dev=4.10.0+dfsg-5 \
   libpng-dev=1.6.48-1+deb13u6 \
-  libssl-dev=3.5.7-1~deb13u3 \
+  libssl-dev=3.5.10-1~deb13u1 \
   libtiff5-dev=4.7.0-3+deb13u3 \
   webp=1.5.0-0.1 \
   && python -m pip install --upgrade pip \
@@ -82,7 +82,7 @@ RUN set -x \
   && apt-get install -y --no-install-recommends \
   ca-certificates=20250419+deb13u1 \
   cairosvg=2.7.1-2 \
-  ffmpeg=7:7.1.5-0+deb13u1 \
+  ffmpeg=7:7.1.6-0+deb13u1 \
   gifsicle=1.96-1 \
   graphicsmagick=1.4+really1.3.45+hg17696-1 \
   libavif16=1.2.1-1.2 \
