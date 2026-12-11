@@ -1,5 +1,5 @@
 # Shared across stages so the version only needs to be bumped in one place
-ARG VERSION=3.4.2
+ARG VERSION=3.6.0
 
 # uv
 FROM ghcr.io/astral-sh/uv:python3.14-trixie-slim@sha256:81a1340fea1e72ad4a8e9a016128b0c61041cf182ea49fd788023e52842bc147 AS uv

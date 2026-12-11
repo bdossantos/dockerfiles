@@ -27,13 +27,10 @@ migrations() {
 }
 
 search_index() {
-  index_version=1
-  index_version_file="${PAPERLESS_DATA_DIR}/.index_version"
-
-  if [[ -d "${PAPERLESS_DATA_DIR}" ]] && [[ (! -f "$index_version_file") || $(<"$index_version_file") != "$index_version" ]]; then
-    echo "Search index out of date. Updating..."
-    python3 manage.py document_index reindex
-    echo $index_version >"$index_version_file"
+  if [[ -d "${PAPERLESS_DATA_DIR}" ]]; then
+    mkdir -p "${PAPERLESS_DATA_DIR}/index"
+    echo "Checking search index..."
+    python3 manage.py document_index reindex --if-needed --no-progress-bar
   fi
 }
 
