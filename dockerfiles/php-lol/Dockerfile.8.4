@@ -88,6 +88,8 @@ RUN set -eux \
   && make \
   && make install \
   && popd \
+  && docker-php-ext-configure \
+  ftp --with-ftp-ssl \
   && docker-php-ext-install \
   bcmath \
   bz2 \
