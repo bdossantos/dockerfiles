@@ -101,7 +101,7 @@ commandTests:
     args: ['-v']
     exitCode: 0
     expectedError:
-      - 'nginx version: nginx/1\.30\.9$'
+      - '(?m)^nginx version: nginx/1\.30\.9$'
 
   - name: 'apcu config checksum'
     command: 'sha256sum'
