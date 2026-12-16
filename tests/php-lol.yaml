@@ -194,6 +194,25 @@ commandTests:
     exitCode: 0
     expectedOutput: ['exif']
 
+  - name: 'ftp extension is installed'
+    command: 'sh'
+    args: ['-c', 'php -m | grep -i ftp']
+    exitCode: 0
+    expectedOutput: ['ftp']
+
+  - name: 'ftp extension has FTPS support enabled'
+    command: 'php'
+    args: ['--ri', 'ftp']
+    exitCode: 0
+    expectedOutput:
+      - 'FTP support => enabled'
+      - 'FTPS support => enabled'
+
+  - name: 'ftp_ssl_connect function exists'
+    command: 'php'
+    args: ['-r', 'exit(function_exists("ftp_ssl_connect") ? 0 : 1);']
+    exitCode: 0
+
   - name: 'gd extension is installed'
     command: 'sh'
     args: ['-c', 'php -m | grep -i gd']

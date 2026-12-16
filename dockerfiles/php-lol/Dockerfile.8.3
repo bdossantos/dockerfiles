@@ -88,6 +88,8 @@ RUN set -eux \
   && popd \
   && PHP_OPENSSL=yes docker-php-ext-configure \
   imap --with-kerberos --with-imap-ssl \
+  && docker-php-ext-configure \
+  ftp --with-openssl-dir=/usr \
   && docker-php-ext-install \
   bcmath \
   bz2 \
