@@ -1,7 +1,7 @@
 #
 # Foundation
 #
-FROM php:8.3.37-fpm-bookworm@sha256:ff3db7724750bf02a3c7d65be2790feb63f6173c2fb201328eb0a2295ca32041 AS foundation
+FROM php:8.3.38-fpm-bookworm@sha256:a0d234fd841ea7e4dbd85f4d30dae6a8b52b83da73088b7d6fcc872b590c4308 AS foundation
 
 ENV \
   APP_DIR=/usr/src/app \
@@ -10,7 +10,7 @@ ENV \
   LZ4_VERSION=0.8.0 \
   NGINX_VERSION=1.30.9 \
   NGX_HTTP_GEOIP2_MODULE_VERSION=3.4 \
-  VERSION=8.3.37
+  VERSION=8.3.38
 
 ENV BUILD_DEPENDENCIES="\
   automake \
@@ -233,7 +233,7 @@ FROM foundation AS runtime
 
 ARG BUILD_DATE
 ARG VCS_REF
-ARG VERSION=8.3.37
+ARG VERSION=8.3.38
 
 LABEL org.label-schema.build-date="$BUILD_DATE" \
   org.label-schema.name="php-lol" \
