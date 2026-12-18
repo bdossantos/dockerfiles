@@ -21,19 +21,38 @@ if [[ $user != '65534:65534' ]]; then
   exit 1
 fi
 
+# Mount tmpfs with explicit uid/gid: runc copies the underlying directory's
+# mode (0755) from the image but resets ownership to 0:0, which blocks
+# 65534:65534. Mount /var/log/nginx (not /var/log) so it is not shadowed.
 docker run -d --name "$name" \
   --read-only \
-  --tmpfs /tmp \
-  --tmpfs /run \
-  --tmpfs /var/log \
-  --tmpfs /var/lib/php/session \
-  --tmpfs /var/cache/nginx \
+  --tmpfs /tmp:mode=1777 \
+  --tmpfs /run:uid=65534,gid=65534,mode=0750 \
+  --tmpfs /var/log/nginx:uid=65534,gid=65534,mode=0750 \
+  --tmpfs /var/lib/php/session:uid=65534,gid=65534,mode=0750 \
+  --tmpfs /var/cache/nginx:uid=65534,gid=65534,mode=0750 \
   "$image" >/dev/null
 
 trap 'docker logs "$name" || true; docker rm -f "$name" >/dev/null || true' EXIT
 
+# curl is purged with BUILD_DEPENDENCIES; probe over loopback with php.
+http_get() {
+  # shellcheck disable=SC2016
+  docker exec "$name" php -r '
+    $ctx = stream_context_create(["http" => ["timeout" => 2]]);
+    $body = @file_get_contents($argv[1], false, $ctx);
+    if ($body === false) { exit(1); }
+    echo $body;
+  ' -- "$1"
+}
+
 for _ in $(seq 1 30); do
-  if docker exec "$name" curl -sf http://127.0.0.1:8080/nginx_status >/dev/null; then
+  if http_get http://127.0.0.1:8080/nginx_status >/dev/null \
+    && [[ $(http_get http://127.0.0.1:8080/php-fpm-ping || true) == 'pong' ]]; then
+    if ! docker exec "$name" php -r 'exit(session_start() ? 0 : 1);' >/dev/null; then
+      echo "--> ${image} failed to write a PHP session to /var/lib/php/session" >&2
+      exit 1
+    fi
     echo "--> ${image} is healthy"
     exit 0
   fi
