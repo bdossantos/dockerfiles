@@ -29,8 +29,8 @@ multi-stage builds, pinned dependencies, and non-root users.
 - [dive](https://github.com/wagoodman/dive) – Docker image layer analyzer
 - [container-structure-test](https://github.com/GoogleContainerTools/container-structure-test) – container test framework
 - [shellcheck](https://www.shellcheck.net/) – shell script linter
-- [pre-commit](https://pre-commit.com/) – git hook framework
-- Python 3 (for the virtual environment)
+- [pre-commit](https://pre-commit.com/) – git hook framework (installed via `uv`)
+- [uv](https://docs.astral.sh/uv/) – Python package and environment manager
 
 ## Quick Start
 
@@ -108,11 +108,10 @@ dive                           Run dive
 docker-build                   Build all Dockerfiles
 dockerfile-lint                Run hadolint on Dockerfile(s)
 install                        Install all the things
-pip-install                    Install pip dependencies
 pre-commit                     Run pre-commit tests
 shellcheck                     Run shellcheck on /scripts directory
 test                           Run tests suite
-venv                           Create python virtualenv if not exists
+uv-sync                        Install Python dependencies via uv
 ```
 
 ## Design Principles

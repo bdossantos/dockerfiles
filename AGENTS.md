@@ -293,8 +293,8 @@ Matrix conventions:
   for the latest Dockerfile. Images without tests get a CI warning.
 - Smoke test: executable `scripts/test-<service>[-rootless] <image>`.
 
-Dependabot keeps base images (`dockerfiles/*`), pip and GitHub Actions
-dependencies updated.
+Dependabot keeps base images (`dockerfiles/*`), `uv` dependencies,
+`pre-commit` hooks, and GitHub Actions updated (with a 7-day cooldown).
 
 ## Best Practices Summary
 

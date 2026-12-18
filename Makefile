@@ -1,7 +1,6 @@
 CWD := $(shell dirname $(realpath $(lastword $(MAKEFILE_LIST))))
 PATH := $(HOME)/.local/bin:$(HOME)/bin:/usr/local/bin:/bin:$(PATH)
 SHELL := /usr/bin/env bash
-VIRTUALENV_DIR := $(CWD)/venv
 
 .DEFAULT_GOAL := help
 
@@ -34,20 +33,11 @@ dockerfile-lint: ## Run hadolint on Dockerfile(s)
 	$(info --> Run dockerfile-lint)
 	@$(CWD)/scripts/dockerfile-lint
 
-install: venv pip-install container-structure-test-install ## Install all the things
-
-pip-install: ## Install pip dependencies
-	$(info --> Install ansible via `pip`)
-	@( \
-		source $(VIRTUALENV_DIR)/bin/activate; \
-		pip3 install wheel; \
-		pip3 install virtualenv --upgrade; \
-		pip3 install -r requirements.txt; \
-	)
+install: uv-sync container-structure-test-install ## Install all the things
 
 pre-commit: ## Run pre-commit tests
 	$(info --> Run pre-commit)
-	@source $(VIRTUALENV_DIR)/bin/activate && pre-commit run --all-files
+	@uv run --locked pre-commit run --all-files
 
 container-structure-test: ## Run container-structure-test (tests/<service>.yaml against bdossantos/<service>)
 	$(info --> Run container-structure-test)
@@ -62,5 +52,6 @@ shellcheck: ## Run shellcheck on /scripts directory
 test: ## Run tests suite
 	@$(MAKE) pre-commit shellcheck dockerfile-lint container-structure-test dive
 
-venv: ## Create python virtualenv if not exists
-	@python3 -m venv $(VIRTUALENV_DIR)
+uv-sync: ## Install Python dependencies via uv
+	$(info --> Install Python dependencies via `uv`)
+	@uv sync --locked

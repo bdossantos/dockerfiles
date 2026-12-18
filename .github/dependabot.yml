@@ -9,6 +9,8 @@ updates:
       interval: daily
       time: "04:00"
       timezone: "UTC"
+    cooldown:
+      default-days: 7
     target-branch: master
     labels:
       - dependencies
@@ -19,12 +21,15 @@ updates:
         patterns:
           - "*"
     open-pull-requests-limit: 10
-  - package-ecosystem: pip
+  - package-ecosystem: uv
     directory: "/"
     schedule:
       interval: daily
       time: "04:00"
       timezone: "UTC"
+    cooldown:
+      # Keep in sync with pyproject.toml [tool.uv].exclude-newer
+      default-days: 7
     target-branch: master
     labels:
       - dependencies
@@ -35,12 +40,32 @@ updates:
         patterns:
           - "*"
     open-pull-requests-limit: 10
+  - package-ecosystem: pre-commit
+    directory: "/"
+    schedule:
+      interval: daily
+      time: "04:00"
+      timezone: "UTC"
+    cooldown:
+      default-days: 7
+    target-branch: master
+    labels:
+      - dependencies
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      pre-commit-dependencies:
+        patterns:
+          - "*"
+    open-pull-requests-limit: 10
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
       interval: daily
       time: "04:00"
       timezone: "UTC"
+    cooldown:
+      default-days: 7
     target-branch: master
     labels:
       - dependencies

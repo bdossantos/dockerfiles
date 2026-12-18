@@ -1,4 +1,7 @@
+.venv
 venv
+.env
+.envrc
 php-ext-lz4-master/
 *.tar.gz
 bin/container-structure-test

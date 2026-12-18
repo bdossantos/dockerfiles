@@ -20,5 +20,5 @@ docker run --network host --rm --name "dive_$(date +'%Y%m%d%H%M%S')" \
   -w '/app' \
   -e "CI=${CI}" \
   -t $(tty &>/dev/null && echo '-i') \
-  wagoodman/dive:v0.13.1 \
+  wagoodman/dive:v0.13.1@sha256:f1886e6c32c094fc41a623c1989f5cb3e48aa766da5f0be233f911fc1d85ce10 \
   "$@"

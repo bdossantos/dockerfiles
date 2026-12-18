@@ -17,5 +17,5 @@ fi
 docker run \
   -it --rm -e CHANGELOG_GITHUB_TOKEN="$CHANGELOG_GITHUB_TOKEN" \
   -v "$(pwd)":/usr/local/src/your-app \
-  ferrarimarco/github-changelog-generator \
+  ferrarimarco/github-changelog-generator:1.15.2@sha256:7292a163f8055cf2746dd88e398747e574ae2f45a18d57d8cd6602e655fce9eb \
   -u bdossantos -p dockerfiles --no-unreleased
